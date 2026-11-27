@@ -1770,5 +1770,33 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 </script>
+<script>
+/* =========================================
+   LJ PIZZAS - IDENTIFICACIÓN DE MESA POR QR
+========================================= */
+
+(function () {
+
+    const parametros = new URLSearchParams(window.location.search);
+    const mesaQR = parametros.get("mesa");
+
+    const mesasValidas = ["01", "02", "03", "04", "05", "06"];
+
+    if (mesaQR && mesasValidas.includes(mesaQR)) {
+
+        localStorage.setItem("mesaMenuDigital", mesaQR);
+
+        console.log("Mesa identificada:", mesaQR);
+
+    } else if (mesaQR) {
+
+        localStorage.removeItem("mesaMenuDigital");
+
+        console.warn("Número de mesa no válido.");
+
+    }
+
+})();
+</script>
 </body>
 </html>
