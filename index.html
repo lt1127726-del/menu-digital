@@ -1080,6 +1080,59 @@ margin-left: auto;
     transition: all 0.25s ease;
 }
 
+/* =====================================
+   LJ PIZZAS - PRODUCTO AGOTADO
+===================================== */
+
+.card {
+    position: relative;
+}
+
+/* ETIQUETA AGOTADO */
+
+.etiqueta-agotado {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+
+    padding: 6px 12px;
+
+    background: #d71920;
+    color: white;
+
+    font-family: "Anton", sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    transform: rotate(-4deg);
+
+    box-shadow: 0 3px 8px rgba(0,0,0,.6);
+}
+
+/* PRODUCTO AGOTADO */
+
+.card.esgotado {
+    border: 1px solid #d71920;
+    background: rgba(80,0,0,.12);
+}
+
+/* PRECIO DESACTIVADO */
+
+.card.esgotado .precio-brochazo {
+    pointer-events: none;
+    cursor: not-allowed;
+
+    filter: grayscale(1);
+    opacity: .35;
+}
+
+/* IMAGEN DEL PRODUCTO */
+
+.card.esgotado img {
+    filter: grayscale(.85) brightness(.55);
+}
+
   </style>
 </head>
 
@@ -1686,6 +1739,13 @@ document.addEventListener("click", function(event) {
     const card = boton.closest(".card");
 
     if (!card) return;
+    /* VERIFICAR SI EL PRODUCTO ESTÁ AGOTADO */
+
+if (card.dataset.esgotado === "sim") {
+
+    return;
+
+}
 
     const nombreBase =
         card.querySelector(".card-info h3, h3")?.textContent.trim();
@@ -1758,7 +1818,43 @@ document.addEventListener("click", function(event) {
     actualizarContadorMenu();
 
 });
+/* =====================================
+   IDENTIFICAR PRODUCTOS AGOTADOS
+===================================== */
 
+function atualizarProdutosEsgotados() {
+
+    document.querySelectorAll(".card").forEach(card => {
+
+        if (card.dataset.esgotado === "sim") {
+
+            card.classList.add("esgotado");
+
+            if (!card.querySelector(".etiqueta-agotado")) {
+
+                const etiqueta = document.createElement("span");
+
+                etiqueta.className = "etiqueta-agotado";
+
+                etiqueta.textContent = "AGOTADO";
+
+                card.appendChild(etiqueta);
+
+            }
+
+        }
+
+    });
+
+}
+
+/* INICIAR SISTEMA */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    atualizarProdutosEsgotados();
+
+});
 
 /* =====================================
    INICIALIZAR CONTADOR
