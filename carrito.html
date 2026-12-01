@@ -244,7 +244,19 @@ header{
 
 }
 
+.whatsapp{
 
+    background:#25D366;
+
+    color:white;
+
+}
+
+.whatsapp:hover{
+
+    background:#1fa851;
+
+}
 /* =========================================
    RESPONSIVE TABLETS
 ========================================= */
@@ -861,267 +873,175 @@ header{
 }
 
 /* =================================
-   LJ PIZZAS - SISTEMA INTELIGENTE
+   EFECTO DE CLIC EN LOS BOTONES
 ================================= */
 
-.campo-horario{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:12px;
-
-    margin:15px 0;
-
+.botao {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.campo-horario label{
-
-    display:block;
-
-    color:#FFD54F;
-
-    font-weight:bold;
-
-    margin-bottom:8px;
-
+.botao:active {
+    transform: scale(0.94);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
-.campo-horario input,
-.campo-horario select{
-
-    width:100%;
-
-    padding:12px;
-
-    border-radius:8px;
-
-    border:1px solid #555;
-
-    background:#222;
-
-    color:white;
-
-    font-size:14px;
-
+.botao.presionado {
+    transform: scale(0.94);
+    filter: brightness(0.85);
 }
 
-.tempo-estimado{
-
-    background:#252525;
-
-    border:1px solid #d4a017;
-
-    border-left:4px solid #FFD54F;
-
-    color:#FFD54F;
-
-    padding:14px;
-
-    border-radius:9px;
-
-    margin:15px auto;
-
-    text-align:center;
-
-    font-size:14px;
-
-    font-weight:bold;
-
-}
-
-.endereco-retirada{
-
-    background:#1c1c1c;
-
-    border:1px solid #d4a017;
-
-    border-radius:9px;
-
-    padding:15px;
-
-    text-align:center;
-
-    margin-top:15px;
-
-}
-
-.endereco-retirada span{
-
-    display:block;
-
-    color:#FFD54F;
-
-    font-size:12px;
-
-    margin-bottom:8px;
-
-}
-
-.endereco-retirada strong{
-
-    color:white;
-
-    font-size:16px;
-
-}
-
-.endereco-retirada p{
-
-    color:#ccc;
-
-    margin-top:5px;
-
-}
-
-@media(max-width:480px){
-
-    .campo-horario{
-
-        grid-template-columns:1fr;
-
-    }
-
-}
-
-/* =====================================
-   LJ PIZZAS - BOTÓN PEDIDO WHATSAPP
-===================================== */
-
-button.botao.whatsapp.btn-finalizar {
-
-    flex: 1 1 0 !important;
-
-    width: 100% !important;
-
-    min-height: 45px !important;
-
-    padding: 12px 18px !important;
-
-    background-color: #25D366 !important;
-
-    background-image: none !important;
-
-    color: #ffffff !important;
-
-    border: none !important;
-
-    border-radius: 10px !important;
-
-    font-family: Arial, Helvetica, sans-serif !important;
-
-    font-size: 15px !important;
-
-    font-weight: bold !important;
-
-    text-transform: none !important;
-
-    letter-spacing: normal !important;
-
-    box-shadow: none !important;
-
-    cursor: pointer !important;
-
-    transition: background-color .25s ease !important;
-
-}
-
-button.botao.whatsapp.btn-finalizar:hover {
-
-    background-color: #1fa851 !important;
-
-}
-
-button.botao.whatsapp.btn-finalizar:active {
-
-    transform: scale(.98) !important;
-
-}
-
-/* =====================================
-   LJ PIZZAS - BOTONES DEL CARRITO
-===================================== */
-
-.botoes {
+/* MENSAJE DE PEDIDO EXITOSO */
+
+#modalSucessoPedido {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 420px;
-    margin: 25px auto;
+    z-index: 99999;
+    padding: 20px;
 }
 
-/* LOS TRES BOTONES */
+.caixa-sucesso {
+    background: #171717;
+    border: 1px solid #D6B45A;
+    border-radius: 14px;
+    padding: 35px 25px;
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 0 20px rgba(214,180,90,0.15);
+}
 
-.botoes .botao,
-.botoes .btn-finalizar,
-.btn-cancelar-pedido {
+.icone-sucesso {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #D6B45A;
+    color: #D6B45A;
+    font-size: 32px;
+    line-height: 51px;
+    margin: 0 auto 20px;
+}
 
-    display: flex !important;
+.caixa-sucesso h2 {
+    color: #D6B45A;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.caixa-sucesso p {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.caixa-sucesso button {
+    background: #D6B45A;
+    color: #111;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =================================
+   TARJETA DE PEDIDO ENVIADO
+================================= */
+
+#modalSucessoPedido {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.88);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.caixa-sucesso {
+    width: 100%;
+    max-width: 390px;
+    background: #151515;
+    border: 1px solid #D6B45A;
+    border-radius: 18px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(214, 180, 90, 0.18);
+    animation: aparecerSucesso 0.35s ease;
+}
+
+@keyframes aparecerSucesso {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.icone-sucesso {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 2px solid #D6B45A;
+    color: #D6B45A;
+    font-size: 43px;
+    display: flex;
     align-items: center;
     justify-content: center;
+}
 
-    width: 100% !important;
-    max-width: 420px !important;
-    min-height: 52px !important;
+.caixa-sucesso h2 {
+    color: #D6B45A;
+    font-size: 23px;
+    margin-bottom: 16px;
+}
 
-    padding: 14px 20px !important;
+.caixa-sucesso p {
+    color: #eeeeee;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
 
-    box-sizing: border-box;
-    border-radius: 9px !important;
+.caixa-sucesso .destaque {
+    color: #D6B45A;
+    font-weight: bold;
+}
 
-    font-size: 15px !important;
-    font-weight: bold !important;
-    letter-spacing: .5px;
-
-    flex: none !important;
+.botao-ok-sucesso {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: linear-gradient(135deg, #D6B45A, #A98532);
+    border: none;
+    border-radius: 9px;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
-    transition: .25s ease;
 }
 
-/* CONTINUAR COMPRANDO */
-
-.botoes .voltar {
-    background: #1c1c1c !important;
-    color: #FFD54F !important;
-    border: 1px solid #d4a017 !important;
+.mesa-cliente {
+    background: #222;
+    border: 1px solid #d4a017;
+    color: #FFD54F;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
 }
-
-/* WHATSAPP */
-
-.botoes .whatsapp {
-    background: #25D366 !important;
-    color: white !important;
-    border: none !important;
-}
-
-/* CANCELAR PEDIDO */
-
-.btn-cancelar-pedido {
-    margin: 12px auto !important;
-    background: #1c1c1c !important;
-    color: #ccc !important;
-    border: 1px solid #702020 !important;
-}
-
-/* EFEITOS */
-
-.botoes .voltar:hover {
-    background: #292929 !important;
-}
-
-.botoes .whatsapp:hover {
-    background: #1fa851 !important;
-}
-
-.btn-cancelar-pedido:hover {
-    background: #350909 !important;
-    border-color: #b52b2b !important;
-}
-
-
 
 </style>
 
@@ -1171,630 +1091,152 @@ R$ 0,00
 
 </div>
 
-<div class="tipo-entrega">
 
-    <h2>Como deseja receber seu pedido?</h2>
-
-    <div class="opcoes-entrega">
-
-        <button
-            type="button"
-            class="opcao-entrega"
-            id="retiradaLocal"
-            onclick="selecionarEntrega('retirada')">
-
-            🏠 Retirar no local
-
-        </button>
-
-        <button
-            type="button"
-            class="opcao-entrega"
-            id="delivery"
-            onclick="selecionarEntrega('delivery')">
-
-            🛵 Delivery
-
-        </button>
-
-    </div>
-
-    <!-- NOMBRE DEL CLIENTE -->
-
-    <div class="info-entrega">
-
-        <input
-            type="text"
-            id="nomeCliente"
-            placeholder="Nome completo"
-            autocomplete="name"
-        >
-
-    </div>
-
-    <!-- TIEMPO ESTIMADO -->
-
-    <div
-        id="tempoEstimado"
-        class="tempo-estimado"
-        aria-live="polite">
-
-        Adicione produtos para calcular o tempo.
-
-    </div>
-
-    <!-- RETIRADA -->
-
-    <div
-        id="infoRetirada"
-        class="info-entrega"
-        style="display:none;">
-
-        <h3>📍 Retirada no local</h3>
-
-        <div class="campo-horario">
-
-            <div>
-
-                <label for="dataRetirada">
-    📅 Data de retirada
-</label>
-
-<input
-    type="text"
-    id="dataRetirada"
-    readonly
-    tabindex="-1"
-    aria-readonly="true"
->
-
-            </div>
-
-            <div>
-
-                <label for="horaRetirada">
-                    🕒 Horário de retirada
-                </label>
-
-                <select id="horaRetirada">
-
-                    <option value="">
-                        Escolha o horário
-                    </option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-        <div class="endereco-retirada">
-
-            <span>📍 ENDEREÇO PARA RETIRADA</span>
-
-            <strong>
-                Rua Martinho Boschetti, 2013
-            </strong>
-
-            <p>Picadas do Sul - São José</p>
-
-        </div>
-
-    </div>
-
-    <!-- DELIVERY -->
-
-    <div
-        id="formDelivery"
-        class="info-entrega"
-        style="display:none;">
-
-        <h3>🛵 Dados para entrega</h3>
-
-        <input
-            type="text"
-            id="cepCliente"
-            placeholder="CEP"
-            maxlength="9"
-            inputmode="numeric"
-        >
-
-        <input
-            type="text"
-            id="enderecoCliente"
-            placeholder="Endereço"
-        >
-
-        <input
-            type="text"
-            id="numeroCliente"
-            placeholder="Número"
-        >
-
-        <input
-            type="text"
-            id="bairroCliente"
-            placeholder="Bairro"
-        >
-
-        <input
-            type="text"
-            id="complementoCliente"
-            placeholder="Complemento (opcional)"
-        >
-
-    </div>
-
-</div>
-
-
-    <!-- FORMULÁRIO DELIVERY -->
-
-    <div id="formDelivery" class="info-entrega" style="display:none;">
-
-        <h3>🛵 Dados para entrega</h3>
-
-        <input
-            type="text"
-            id="nomeCliente"
-            placeholder="Nome"
-        >
-        <input
-    type="text"
-    id="cepCliente"
-    placeholder="CEP"
-    maxlength="9"
-    inputmode="numeric"
->
-        <input
-            type="text"
-            id="enderecoCliente"
-            placeholder="Endereço"
-        >
-
-        <input
-            type="text"
-            id="numeroCliente"
-            placeholder="Número"
-        >
-
-        <input
-            type="text"
-            id="bairroCliente"
-            placeholder="Bairro"
-        >
-
-        <input
-            type="text"
-            id="complementoCliente"
-            placeholder="Complemento (opcional)"
-        >
-
-    </div>
-
-</div>
 <div class="botoes">
 
-<button class="botao voltar"
-onclick="window.location.href='index.html'">
+    <button
+        type="button"
+        class="botao voltar"
+        onclick="window.location.href='index.html'">
 
-← Continuar Comprando
+        ← Continuar Comprando
 
-</button>
+    </button>
 
-<button
-    type="button"
-    id="btnPedidoWhatsApp"
-    class="botao whatsapp btn-finalizar"
-    onclick="validarAntesWhatsApp()">
+    <button
+        type="button"
+        class="botao confirmar"
+        id="confirmarPedido"
+        onclick="confirmarPedido()">
 
-    📲 Pedido pelo WhatsApp
+        Confirmar Pedido
 
-</button>
-
-<!-- BOTÓN CANCELAR PEDIDO -->
-
-<button
-    type="button"
-    class="btn-cancelar-pedido"
-    onclick="cancelarPedidoCompleto()">
-
-    ✖ CANCELAR PEDIDO
-
-</button>
+    </button>
 
 </div>
 
 </div>
-<script src="carrito.js"></script>
-<script src="inteligencia-carrito.js"></script>
+
+<div class="mesa-cliente">
+    🍽️ Mesa <span id="numeroMesa">--</span>
+</div>
+
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-function selecionarEntrega(tipo){
+    const mesa = localStorage.getItem("mesaMenuDigital");
 
-    const retirada = document.getElementById("retiradaLocal");
-    const delivery = document.getElementById("delivery");
+    const elemento = document.getElementById("numeroMesa");
 
-    const infoRetirada = document.getElementById("infoRetirada");
-    const formDelivery = document.getElementById("formDelivery");
-
-
-    if(tipo === "retirada"){
-
-        retirada.classList.add("selecionado");
-        delivery.classList.remove("selecionado");
-
-        infoRetirada.style.display = "block";
-        formDelivery.style.display = "none";
-
-        localStorage.setItem(
-            "tipoEntrega",
-            "retirada"
-        );
-
-    }
-
-
-    if(tipo === "delivery"){
-
-        delivery.classList.add("selecionado");
-        retirada.classList.remove("selecionado");
-
-        infoRetirada.style.display = "none";
-        formDelivery.style.display = "block";
-
-        localStorage.setItem(
-            "tipoEntrega",
-            "delivery"
-        );
-
-    }
-
-}
-
-document.addEventListener("DOMContentLoaded", function(){
-
-    const tipoGuardado = localStorage.getItem("tipoEntrega");
-
-    if(tipoGuardado){
-
-        selecionarEntrega(tipoGuardado);
-
-    }
-
-});
-
-// ==============================
-// SALVAR DADOS DO CLIENTE
-// ==============================
-
-const camposCliente = [
-    "nomeCliente",
-    "cepCliente",
-    "enderecoCliente",
-    "numeroCliente",
-    "bairroCliente",
-    "complementoCliente"
-];
-
-camposCliente.forEach(function(id){
-
-    const campo = document.getElementById(id);
-
-    if(campo){
-
-        // Salvar automaticamente enquanto o cliente escreve
-        campo.addEventListener("input", function(){
-
-            localStorage.setItem(
-                id,
-                campo.value
-            );
-
-        });
-
+    if (elemento) {
+        elemento.textContent = mesa || "No identificada";
     }
 
 });
 
 
-// ==============================
-// RECUPERAR DADOS DO CLIENTE
-// ==============================
-
-document.addEventListener("DOMContentLoaded", function(){
-
-    camposCliente.forEach(function(id){
-
-        const campo = document.getElementById(id);
-        const valorSalvo = localStorage.getItem(id);
-
-        if(campo && valorSalvo !== null){
-
-            campo.value = valorSalvo;
-
-        }
-
-    });
-
-});
 </script>
-<script>
-// ==================================
-// AUTOCOMPLETAR DIRECCIÓN POR CEP
-// ==================================
 
-document.addEventListener("DOMContentLoaded", function(){
-
-    const campoCEP =
-        document.getElementById("cepCliente");
-
-    // Verificar que el campo exista
-    if(!campoCEP){
-
-        console.log(
-            "❌ No se encontró el campo cepCliente."
-        );
-
-        return;
-
-    }
-
-    console.log(
-        "✅ Autocompletado de CEP activado."
-    );
-
-
-    campoCEP.addEventListener("input", function(){
-
-        // ==================================
-        // DEJAR SOLAMENTE NÚMEROS
-        // ==================================
-
-        let cep =
-            campoCEP.value.replace(/\D/g, "");
-
-
-        // Máximo 8 números
-
-        cep =
-            cep.substring(0, 8);
-
-
-        // ==================================
-        // FORMATO 00000-000
-        // ==================================
-
-        if(cep.length > 5){
-
-            cep =
-                cep.substring(0, 5) +
-                "-" +
-                cep.substring(5);
-
-        }
-
-
-        campoCEP.value = cep;
-
-
-        // ==================================
-        // OBTENER CEP SIN GUION
-        // ==================================
-
-        const cepLimpo =
-            cep.replace(/\D/g, "");
-
-
-        // Solo consultar cuando tenga 8 números
-
-        if(cepLimpo.length !== 8){
-
-            return;
-
-        }
-
-
-        // ==================================
-        // VERIFICAR CEP INVÁLIDO
-        // ==================================
-
-        if(/^(\d)\1{7}$/.test(cepLimpo)){
-
-            alert(
-                "⚠️ CEP inválido."
-            );
-
-            return;
-
-        }
-
-
-        console.log(
-            "🔎 Consultando CEP:",
-            cepLimpo
-        );
-
-
-        // ==================================
-        // CONSULTAR VIACEP
-        // ==================================
-
-        fetch(
-            "https://viacep.com.br/ws/" +
-            cepLimpo +
-            "/json/"
-        )
-
-        .then(function(respuesta){
-
-            if(!respuesta.ok){
-
-                throw new Error(
-                    "Error al consultar el CEP"
-                );
-
-            }
-
-            return respuesta.json();
-
-        })
-
-        .then(function(datos){
-
-            console.log(
-                "📍 Datos del CEP:",
-                datos
-            );
-
-
-            // ==================================
-            // CEP NO ENCONTRADO
-            // ==================================
-
-            if(datos.erro){
-
-                alert(
-                    "⚠️ CEP no encontrado."
-                );
-
-                return;
-
-            }
-
-
-            // ==================================
-            // CAMPOS DEL FORMULARIO
-            // ==================================
-
-            const endereco =
-                document.getElementById(
-                    "enderecoCliente"
-                );
-
-            const bairro =
-                document.getElementById(
-                    "bairroCliente"
-                );
-
-
-            // ==================================
-            // COMPLETAR DIRECCIÓN
-            // ==================================
-
-            if(endereco){
-
-                endereco.value =
-                    datos.logradouro || "";
-
-
-                localStorage.setItem(
-                    "enderecoCliente",
-                    endereco.value
-                );
-
-            }
-
-
-            // ==================================
-            // COMPLETAR BARRIO
-            // ==================================
-
-            if(bairro){
-
-                bairro.value =
-                    datos.bairro || "";
-
-
-                localStorage.setItem(
-                    "bairroCliente",
-                    bairro.value
-                );
-
-            }
-
-
-            // ==================================
-            // GUARDAR CEP
-            // ==================================
-
-            localStorage.setItem(
-                "cepCliente",
-                campoCEP.value
-            );
-
-
-            console.log(
-                "✅ Dirección completada automáticamente."
-            );
-
-        })
-
-        .catch(function(error){
-
-            console.error(
-                "❌ Error al consultar CEP:",
-                error
-            );
-
-            alert(
-                "⚠️ No fue posible consultar el CEP.\n\n" +
-                "Verifica tu conexión a internet."
-            );
-
-        });
-
-    });
-
-});
-</script>
 <script>
 
 const listaProdutos = document.getElementById("listaProdutos");
 
-function carregarCarrito(){
+const CLAVE_CARRITO = "carritoMenuDigital";
+
+/* =====================================
+   CONFIGURACIÓN GOOGLE FORMS
+===================================== */
+
+const URL_GOOGLE_FORMS =
+"https://docs.google.com/forms/d/e/1FAIpQLSdtojLJXrHPz1I1EI_AcSwRKyKcyhwdtRd3I_7fYJH0-zTZSA/formResponse";
+
+const CAMPOS_FORMS = {
+    pedido: "entry.134422324",
+    fecha: "entry.299394370",
+    hora: "entry.1917413173",
+    productos: "entry.1931663519",
+    total: "entry.1240057573"
+};
+
+
+/* =====================================
+   LEER CARRITO
+===================================== */
+
+function obtenerProductos() {
+
+    try {
+        return JSON.parse(
+            localStorage.getItem(CLAVE_CARRITO) || "[]"
+        );
+    } catch (error) {
+        return [];
+    }
+
+}
+
+
+/* =====================================
+   MOSTRAR CARRITO
+===================================== */
+
+function cargarCarrito() {
+
+    const carrito = obtenerProductos();
 
     let total = 0;
     let itens = 0;
 
-    const carrito = obtenerCarrito();
-if(carrito.length === 0){
+    if (carrito.length === 0) {
 
-    listaProdutos.innerHTML =
-        "<p style='text-align:center;font-size:22px'>Seu carrinho está vazio.</p>";
+        listaProdutos.innerHTML = `
+            <p style="text-align:center;font-size:18px;color:#ddd">
+                Seu carrinho está vazio.
+            </p>
+        `;
 
-    document.getElementById("totalItens").textContent = "0";
+        document.getElementById("totalItens").textContent = "0";
+        document.getElementById("valorTotal").textContent = "R$ 0,00";
 
-    document.getElementById("valorTotal").textContent = "R$ 0,00";
-
-    return;
-
-}
+        return;
+    }
 
     listaProdutos.innerHTML = "";
 
-    carrito.forEach((produto, indice)=>{
+    carrito.forEach((produto, indice) => {
 
-        total += produto.precio * produto.cantidad;
-        itens += produto.cantidad;
+        const quantidade = Number(produto.cantidad) || 0;
+        const preco = Number(produto.precio ?? produto.preco) || 0;
+
+        total += preco * quantidade;
+        itens += quantidade;
 
         listaProdutos.innerHTML += `
-        <div class="produto">
 
-            <div class="info">
-                <h3>${produto.nombre}</h3>
-                <p>R$ ${produto.precio.toFixed(2)}</p>
+            <div class="produto">
+
+                <div class="info">
+
+                    <h3>${produto.nombre}</h3>
+
+                    <p>
+                        R$ ${preco.toFixed(2).replace(".", ",")}
+                    </p>
+
+                </div>
+
+                <div class="quantidade">
+
+                    <button onclick="menos(${indice})">-</button>
+
+                    <span>${quantidade}</span>
+
+                    <button onclick="mais(${indice})">+</button>
+
+                </div>
+
             </div>
 
-            <div class="quantidade">
-
-                <button onclick="menos(${indice})">-</button>
-
-                <span>${produto.cantidad}</span>
-
-                <button onclick="mais(${indice})">+</button>
-            </div>
-            </div>
         `;
 
     });
@@ -1802,1072 +1244,311 @@ if(carrito.length === 0){
     document.getElementById("totalItens").textContent = itens;
 
     document.getElementById("valorTotal").textContent =
-        "R$ " + total.toFixed(2);
-
-}
-
-function mais(indice){
-
-    aumentarCantidad(indice);
-
-    carregarCarrito();
-    actualizarContador();
-
-}
-
-function menos(indice){
-
-    diminuirCantidad(indice);
-
-    carregarCarrito();
-    actualizarContador();
-
-}
-
-carregarCarrito();
-</script>
-<script>
-// ==================================
-// VERIFICAR HORARIO DA PIZZARIA
-// ==================================
-
-function pizzeriaEstaAberta(){
-
-    const agora = new Date();
-
-    const dia = agora.getDay();
-    const hora = agora.getHours();
-
-
-    // Segunda-feira: fechado
-
-    if(dia === 1){
-
-        return false;
-
-    }
-
-
-    // Terça a sexta: 10h às 22h
-
-    if(dia >= 2 && dia <= 5){
-
-        return hora >= 10 && hora < 22;
-
-    }
-
-
-    // Sábado e domingo: 10h às 23h
-
-    if(dia === 0 || dia === 6){
-
-        return hora >= 10 && hora < 23;
-
-    }
-
-
-    return false;
+        "R$ " + total.toFixed(2).replace(".", ",");
 
 }
 
 
-// ==================================
-// ENVIAR PEDIDO
-// ==================================
+/* =====================================
+   AUMENTAR QUANTIDADE
+===================================== */
 
-function enviarWhatsApp(){
+function mais(indice) {
 
+    let carrito = obtenerProductos();
 
-// ==================================
-// VALIDAR FORMULARIO ANTES DE WHATSAPP
-// ==================================
+    if (!carrito[indice]) return;
 
-function validarAntesWhatsApp(){
+    carrito[indice].cantidad++;
 
-    const tipoEntrega = localStorage.getItem("tipoEntrega");
+    localStorage.setItem(
+        CLAVE_CARRITO,
+        JSON.stringify(carrito)
+    );
 
-    if(!tipoEntrega){
-
-        alert("⚠️ Por favor, selecione retirada ou delivery.");
-        return;
-
-    }
-
-    const nome = document.getElementById("nomeCliente");
-
-    if(!nome || !nome.value.trim()){
-
-        alert("⚠️ Por favor, informe seu nome.");
-        nome?.focus();
-        return;
-
-    }
-
-    // ==================================
-    // VALIDAR RETIRADA NO LOCAL
-    // ==================================
-
-    if(tipoEntrega === "retirada"){
-
-        const data = document.getElementById("dataRetirada");
-        const hora = document.getElementById("horaRetirada");
-
-        if(!data || !data.value){
-
-            alert("⚠️ A data de retirada não está disponível.");
-            return;
-
-        }
-
-        if(!hora || !hora.value){
-
-            alert("⚠️ Por favor, selecione o horário de retirada.");
-            hora?.focus();
-            return;
-
-        }
-
-        localStorage.setItem("nomeCliente", nome.value.trim());
-        localStorage.setItem("dataRetirada", data.value);
-        localStorage.setItem("horaRetirada", hora.value);
-
-    }
-
-    // ==================================
-    // VALIDAR DELIVERY
-    // ==================================
-
-    if(tipoEntrega === "delivery"){
-
-        const campos = [
-            ["cepCliente", "CEP"],
-            ["enderecoCliente", "endereço"],
-            ["numeroCliente", "número"],
-            ["bairroCliente", "bairro"]
-        ];
-
-        for(const [id, descricao] of campos){
-
-            const campo = document.getElementById(id);
-
-            if(!campo || !campo.value.trim()){
-
-                alert("⚠️ Por favor, informe seu " + descricao + ".");
-
-                campo?.focus();
-
-                return;
-
-            }
-
-            localStorage.setItem(id, campo.value.trim());
-
-        }
-
-        const cep = document
-            .getElementById("cepCliente")
-            .value.replace(/\D/g, "");
-
-        if(cep.length !== 8){
-
-            alert("⚠️ Informe um CEP válido com 8 números.");
-
-            document.getElementById("cepCliente").focus();
-
-            return;
-
-        }
-
-        localStorage.setItem("nomeCliente", nome.value.trim());
-
-    }
-
-    // ==================================
-    // TUDO CORRETO: CONTINUAR PEDIDO
-    // ==================================
-
-    enviarWhatsApp();
+    cargarCarrito();
 
 }
 
-    // ==============================
-    // VERIFICAR HORARIO
-    // ==============================
 
-    if(!pizzeriaEstaAberta()){
+/* =====================================
+   DIMINUIR QUANTIDADE
+===================================== */
 
-        alert(
-            "🔒 No momento estamos fechados.\n\n" +
-            "⏰ Horário de funcionamento:\n" +
-            "Segunda-feira: fechado\n" +
-            "Terça a sexta: 10h às 22h\n" +
-            "Sábado e domingo: 10h às 23h"
-        );
+function menos(indice) {
 
+    let carrito = obtenerProductos();
+
+    if (!carrito[indice]) return;
+
+    carrito[indice].cantidad--;
+
+    if (carrito[indice].cantidad <= 0) {
+        carrito.splice(indice, 1);
+    }
+
+    localStorage.setItem(
+        CLAVE_CARRITO,
+        JSON.stringify(carrito)
+    );
+
+    cargarCarrito();
+
+}
+
+
+/* =====================================
+   GERAR ID DO PEDIDO
+===================================== */
+
+function gerarIdPedido() {
+
+    return "LJ-" + Date.now();
+
+}
+
+/* =========================================
+   LJ PIZZAS - ENVÍO A GOOGLE FORMS
+========================================= */
+
+let pedidoEnviando = false;
+function confirmarPedido() {
+
+    if (pedidoEnviando) return;
+
+    const carrito = JSON.parse(
+        localStorage.getItem("carritoMenuDigital")
+    ) || [];
+
+    if (carrito.length === 0) {
+        alert("Seu carrinho está vazio!");
         return;
-
     }
-
-
-    // ==============================
-    // VERIFICAR CARRINHO
-    // ==============================
-
-    const carrito = obtenerCarrito();
-
-    if(!carrito || carrito.length === 0){
-
-        alert(
-            "Seu carrinho está vazio."
-        );
-
-        return;
-
-    }
-
-
-    // ==============================
-    // VERIFICAR TIPO DE ENTREGA
-    // ==============================
-
-    const tipoEntrega =
-        localStorage.getItem("tipoEntrega");
-
-    if(!tipoEntrega){
-
-        alert(
-            "⚠️ Por favor, selecione como deseja receber seu pedido."
-        );
-
-        return;
-
-    }
-
-
-    // ==============================
-    // VALIDAR DELIVERY
-    // ==============================
-
-    if(tipoEntrega === "delivery"){
-
-        const nome =
-            localStorage.getItem("nomeCliente") || "";
-
-        const cep =
-            localStorage.getItem("cepCliente") || "";
-
-        const endereco =
-            localStorage.getItem("enderecoCliente") || "";
-
-        const numero =
-            localStorage.getItem("numeroCliente") || "";
-
-        const bairro =
-            localStorage.getItem("bairroCliente") || "";
-
-
-        if(!nome.trim()){
-
-            alert(
-                "⚠️ Por favor, informe seu nome."
-            );
-
-            document
-                .getElementById("nomeCliente")
-                ?.focus();
-
-            return;
-
-        }
-
-
-        if(!cep.trim()){
-
-            alert(
-                "⚠️ Por favor, informe seu CEP."
-            );
-
-            document
-                .getElementById("cepCliente")
-                ?.focus();
-
-            return;
-
-        }
-
-
-        if(!endereco.trim()){
-
-            alert(
-                "⚠️ Por favor, informe seu endereço."
-            );
-
-            document
-                .getElementById("enderecoCliente")
-                ?.focus();
-
-            return;
-
-        }
-
-
-        if(!numero.trim()){
-
-            alert(
-                "⚠️ Por favor, informe o número do endereço."
-            );
-
-            document
-                .getElementById("numeroCliente")
-                ?.focus();
-
-            return;
-
-        }
-
-
-        if(!bairro.trim()){
-
-            alert(
-                "⚠️ Por favor, informe seu bairro."
-            );
-
-            document
-                .getElementById("bairroCliente")
-                ?.focus();
-
-            return;
-
-        }
-
-    }
-
-
-    // ==============================
-    // FORMA DE ENTREGA
-    // ==============================
-
-    let formaEntrega =
-        "Não informado";
-
-
-    if(tipoEntrega === "delivery"){
-
-        formaEntrega =
-            "🛵 Delivery";
-
-    }
-
-
-    if(tipoEntrega === "retirada"){
-
-        formaEntrega =
-            "🏠 Retirar no local";
-
-    }
-
-
-    // ==============================
-    // DADOS DO CLIENTE
-    // ==============================
-
-    const dadosCliente = {
-
-        nome:
-            localStorage.getItem("nomeCliente") || "",
-
-        cep:
-            localStorage.getItem("cepCliente") || "",
-
-        endereco:
-            localStorage.getItem("enderecoCliente") || "",
-
-        numero:
-            localStorage.getItem("numeroCliente") || "",
-
-        bairro:
-            localStorage.getItem("bairroCliente") || "",
-
-        complemento:
-            localStorage.getItem("complementoCliente") || ""
-
-    };
-
-
-    // ==============================
-    // CRIAR MENSAGEM
-    // ==============================
-
-    let mensagem =
-        "🍕 *NOVO PEDIDO - LJ PIZZAS*\n\n";
 
     let total = 0;
-    let itens = 0;
 
+    const productos = carrito.map(produto => {
 
-    carrito.forEach(function(produto){
+        const quantidade = Number(produto.cantidad) || 0;
 
-        mensagem +=
-            produto.cantidad +
-            "x " +
-            produto.nombre +
-            "\n";
+        const preco = Number(
+            produto.precio ?? produto.preco
+        ) || 0;
 
-        mensagem +=
-            "R$ " +
-            (
-                produto.precio *
-                produto.cantidad
-            ).toFixed(2) +
-            "\n\n";
+        const subtotal = quantidade * preco;
 
-        total +=
-            produto.precio *
-            produto.cantidad;
+        total += subtotal;
 
-        itens +=
-            produto.cantidad;
+        return `${produto.nombre} x ${quantidade} - R$ ${preco.toFixed(2).replace(".", ",")}`;
+
+    }).join("\n");
+
+    const idPedido = "LJ-" + Date.now();
+
+    const fecha = new Date().toLocaleDateString("pt-BR");
+
+    const hora = new Date().toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    const iframe = document.createElement("iframe");
+
+    const nombreIframe = "googleFormsPedido_" + Date.now();
+
+    iframe.name = nombreIframe;
+    iframe.style.display = "none";
+
+    document.body.appendChild(iframe);
+
+    const formulario = document.createElement("form");
+
+    formulario.method = "POST";
+    formulario.action = URL_GOOGLE_FORMS;
+    formulario.target = nombreIframe;
+    formulario.style.display = "none";
+
+    const mesa = localStorage.getItem("mesaMenuDigital") || "";
+
+const campos = {
+    "entry.134422324": idPedido,
+    "entry.299394370": fecha,
+    "entry.1917413173": hora,
+    "entry.1931663519": productos,
+    "entry.1240057573": total.toFixed(2).replace(".", ","),
+    "entry.1496663295": mesa
+};
+
+    Object.entries(campos).forEach(([nombre, valor]) => {
+
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+        input.name = nombre;
+        input.value = valor;
+
+        formulario.appendChild(input);
 
     });
 
+    document.body.appendChild(formulario);
 
-    mensagem +=
-        "----------------------------\n";
+    pedidoEnviando = true;
 
-    mensagem +=
-        "🛒 Total de itens: " +
-        itens +
-        "\n";
+    const botao = document.getElementById("confirmarPedido");
 
-    mensagem +=
-        "💰 Total: R$ " +
-        total.toFixed(2) +
-        "\n\n";
+    if (botao) {
+        botao.disabled = true;
+        botao.textContent = "Enviando pedido...";
+    }
+
+    let formularioEnviado = false;
+
+    const tempoLimite = setTimeout(() => {
+
+        if (!formularioEnviado) {
+
+            pedidoEnviando = false;
+
+            if (botao) {
+                botao.disabled = false;
+                botao.textContent = "Confirmar Pedido";
+            }
+
+            alert(
+                "Não foi possível confirmar o envio. Verifique sua conexão e tente novamente."
+            );
+
+            formulario.remove();
+            iframe.remove();
+
+        }
+
+    }, 20000);
+
+    // Espera o iframe estar pronto antes do envio.
+    iframe.addEventListener("load", function() {
+
+        if (formularioEnviado) return;
+
+        formularioEnviado = true;
+
+        clearTimeout(tempoLimite);
+
+        formulario.remove();
+
+        document.getElementById("modalSucessoPedido").style.display = "flex";
+
+    });
+
+    // Aguarda o carregamento inicial do iframe.
+    setTimeout(() => {
+
+        if (!pedidoEnviando) return;
+
+        formulario.submit();
+
+    }, 700);
+
+}
 
 
-    // ==============================
-    // FORMA DE ENTREGA
-    // ==============================
+/* =========================================
+   BOTÓN OK - FINALIZAR PEDIDO
+========================================= */
 
-    mensagem +=
-        "📦 *Forma de entrega:*\n" +
-        formaEntrega +
-        "\n\n";
+function finalizarPedido() {
 
+    // 1. Vaciar el carrito.
+    localStorage.removeItem("carritoMenuDigital");
 
-   // ==============================
-// DADOS DO CLIENTE
-// ==============================
+    // 2. Eliminar el número de mesa.
+    localStorage.removeItem("mesaMenuDigital");
 
-const agora = new Date();
+    // 3. Restablecer el estado del envío.
+    pedidoEnviando = false;
 
-const dataPedido = agora.toLocaleDateString("pt-BR", {
-    timeZone: "America/Sao_Paulo"
+    // 4. Regresar al menú limpio.
+    window.location.href = "index.html";
+
+}
+
+/* =====================================
+   EFECTO VISUAL DE CLIC
+===================================== */
+
+document.querySelectorAll(".botao").forEach(boton => {
+
+    boton.addEventListener("click", function() {
+
+        this.classList.add("presionado");
+
+        setTimeout(() => {
+
+            this.classList.remove("presionado");
+
+        }, 180);
+
+    });
+
 });
 
-const horaPedido = agora.toLocaleTimeString("pt-BR", {
-    timeZone: "America/Sao_Paulo",
-    hour: "2-digit",
-    minute: "2-digit"
-});
 
-mensagem +=
-    "👤 *Nome do cliente:*\n" +
-    dadosCliente.nome +
-    "\n\n";
+/* =====================================
+   INICIALIZAR
+===================================== */
 
-mensagem +=
-    "📅 *Data do pedido:*\n" +
-    dataPedido +
-    "\n\n";
+document.addEventListener("DOMContentLoaded", cargarCarrito);
 
-mensagem +=
-    "🕒 *Horário do pedido:*\n" +
-    horaPedido +
-    "\n\n";
-
-
-// ==============================
-// DADOS DA RETIRADA
-// ==============================
-
-if(tipoEntrega === "retirada"){
-
-    const dataRetirada =
-        document.getElementById("dataRetirada")?.value ||
-        localStorage.getItem("dataRetirada") ||
-        "";
-
-    const horaRetirada =
-        document.getElementById("horaRetirada")?.value ||
-        localStorage.getItem("horaRetirada") ||
-        "";
-
-    let dataFormatada = dataRetirada;
-
-    if(dataRetirada && dataRetirada.includes("-")){
-
-        const partes = dataRetirada.split("-");
-
-        dataFormatada =
-            partes[2] + "/" +
-            partes[1] + "/" +
-            partes[0];
-
-    }
-
-    mensagem +=
-        "🏠 *Data da retirada:*\n" +
-        dataFormatada +
-        "\n\n";
-
-    mensagem +=
-        "⏰ *Horário da retirada:*\n" +
-        horaRetirada +
-        "\n\n";
-
-}
-
-
-// ==============================
-// DADOS DO DELIVERY
-// ==============================
-
-if(tipoEntrega === "delivery"){
-
-    mensagem +=
-        "🛵 *Endereço para entrega:*\n";
-
-    mensagem +=
-        "CEP: " +
-        dadosCliente.cep +
-        "\n";
-
-    mensagem +=
-        "Endereço: " +
-        dadosCliente.endereco +
-        "\n";
-
-    mensagem +=
-        "Número: " +
-        dadosCliente.numero +
-        "\n";
-
-    mensagem +=
-        "Bairro: " +
-        dadosCliente.bairro +
-        "\n";
-
-    mensagem +=
-        "Complemento: " +
-        (dadosCliente.complemento || "Não informado") +
-        "\n\n";
-
-}
-
-
-    // ==============================
-    // GUARDAR MENSAGEM
-    // ==============================
-
-    window.mensagemPedido = mensagem;
-
-
-    // ==============================
-    // ABRIR MODAL
-    // ==============================
-
-    abrirModalPedido();
-
-}
-
-
-
-// ==================================
-// ABRIR MODAL
-// ==================================
-function abrirModalPedido(){
-
-    const modal =
-        document.getElementById("modalPedido");
-
-
-    if(modal){
-
-        modal.style.cssText = `
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background: rgba(0,0,0,0.75) !important;
-    z-index: 999999 !important;
-`;
-    }
-
-}
-
-// ==================================
-// BOTÕES DO MODAL
-// ==================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function(){
-
-        const modal =
-            document.getElementById("modalPedido");
-
-        const cancelar =
-            document.getElementById("cancelarModal");
-
-        const abrirWhatsapp =
-            document.getElementById("abrirWhatsapp");
-
-        const pedidoEnviado =
-            document.getElementById("pedidoEnviado");
-
-        const paso1 =
-            document.getElementById("paso1");
-
-        const paso2 =
-            document.getElementById("paso2");
-
-
-        // ==============================
-        // CANCELAR
-        // ==============================
-
-        if(cancelar){
-
-            cancelar.addEventListener(
-                "click",
-                function(){
-
-                    if(modal){
-
-                        modal.style.display = "none";
-
-                    }
-
-                }
-            );
-
-        }
-
-
-        // ==============================
-        // ABRIR WHATSAPP
-        // ==============================
-
-        if(abrirWhatsapp){
-
-            abrirWhatsapp.addEventListener(
-                "click",
-                function(){
-
-                    if(!window.mensagemPedido){
-
-                        alert(
-                            "Não foi possível preparar o pedido."
-                        );
-
-                        return;
-
-                    }
-
-
-                    const url =
-                        "https://wa.me/559684241554?text=" +
-                        encodeURIComponent(
-                            window.mensagemPedido
-                        );
-
-
-                    // Abrir WhatsApp
-
-                    window.open(
-                        url,
-                        "_blank"
-                    );
-
-
-                    // ==============================
-                    // IR PARA PASSO 2
-                    // ==============================
-
-                    if(paso1){
-
-                        paso1.style.display =
-                            "none";
-
-                    }
-
-                    if(paso2){
-
-                        paso2.style.display =
-                            "block";
-
-                    }
-
-                }
-            );
-
-        }
-
-
-        // ==============================
-        // BOTÃO OK
-        // ==============================
-
-        if(pedidoEnviado){
-
-            pedidoEnviado.addEventListener(
-                "click",
-                async function(){
-
-                    // ==============================
-                    // REGISTRAR PEDIDO EN GOOGLE FORMS
-                    // No borrar el carrito si la función
-                    // no existe o informa que falló.
-                    // ==============================
-
-                    if(typeof registrarPedidoGoogleForms !== "function"){
-                        console.error(
-                            "❌ registrarPedidoGoogleForms no está disponible. Revisa que carrito.js se haya cargado correctamente."
-                        );
-                        alert(
-                            "Não foi possível registrar o pedido. Tente novamente ou entre em contato com a pizzaria. Seu carrinho foi mantido."
-                        );
-                        return;
-                    }
-
-                    let registroConcluido = false;
-
-                    try{
-                        registroConcluido = await registrarPedidoGoogleForms();
-                    }catch(error){
-                        console.error(
-                            "❌ Erro ao registrar pedido no Google Forms:",
-                            error
-                        );
-                        alert(
-                            "Não foi possível registrar o pedido. Tente novamente. Seu carrinho foi mantido."
-                        );
-                        return;
-                    }
-
-                    if(registroConcluido !== true){
-                        console.error(
-                            "❌ Google Forms não confirmou o registro do pedido."
-                        );
-                        alert(
-                            "Não foi possível confirmar o registro do pedido. Seu carrinho foi mantido para você tentar novamente."
-                        );
-                        return;
-                    }
-
-                    // ==============================
-                    // VACIAR CARRINHO APÓS REGISTRO
-                    // ==============================
-
-                    vaciarCarrito();
-
-
-                    // ==============================
-                    // LIMPAR DADOS CLIENTE
-                    // ==============================
-
-                    const camposCliente = [
-
-                        "nomeCliente",
-                        "cepCliente",
-                        "enderecoCliente",
-                        "numeroCliente",
-                        "bairroCliente",
-                        "complementoCliente"
-
-                    ];
-
-
-                    camposCliente.forEach(
-                        function(id){
-
-                            const campo =
-                                document.getElementById(id);
-
-                            if(campo){
-
-                                campo.value = "";
-
-                            }
-
-                            localStorage.removeItem(id);
-
-                        }
-                    );
-
-
-                    // ==============================
-                    // LIMPAR DADOS ANTIGOS
-                    // ==============================
-
-                    localStorage.removeItem(
-                        "dadosCliente"
-                    );
-
-
-                    // ==============================
-                    // LIMPAR TIPO DE ENTREGA
-                    // ==============================
-
-                    localStorage.removeItem(
-                        "tipoEntrega"
-                    );
-
-
-                    // ==============================
-                    // DESMARCAR RETIRADA
-                    // ==============================
-
-                    const retirada =
-                        document.getElementById(
-                            "retiradaLocal"
-                        );
-
-                    if(retirada){
-
-                        retirada.classList.remove(
-                            "selecionado"
-                        );
-
-                    }
-
-
-                    // ==============================
-                    // DESMARCAR DELIVERY
-                    // ==============================
-
-                    const delivery =
-                        document.getElementById(
-                            "delivery"
-                        );
-
-                    if(delivery){
-
-                        delivery.classList.remove(
-                            "selecionado"
-                        );
-
-                    }
-
-
-                    // ==============================
-                    // OCULTAR RETIRADA
-                    // ==============================
-
-                    const infoRetirada =
-                        document.getElementById(
-                            "infoRetirada"
-                        );
-
-                    if(infoRetirada){
-
-                        infoRetirada.style.display =
-                            "none";
-
-                    }
-
-
-                    // ==============================
-                    // OCULTAR DELIVERY
-                    // ==============================
-
-                    const formDelivery =
-                        document.getElementById(
-                            "formDelivery"
-                        );
-
-                    if(formDelivery){
-
-                        formDelivery.style.display =
-                            "none";
-
-                    }
-
-
-                    // ==============================
-                    // ATUALIZAR CARRINHO
-                    // ==============================
-
-                    if(
-                        typeof carregarCarrito ===
-                        "function"
-                    ){
-
-                        carregarCarrito();
-
-                    }
-
-
-                    if(
-                        typeof actualizarContador ===
-                        "function"
-                    ){
-
-                        actualizarContador();
-
-                    }
-
-
-                    // ==============================
-                    // FECHAR MODAL
-                    // ==============================
-
-                    if(modal){
-
-                        modal.style.display =
-                            "none";
-
-                    }
-
-
-                    // ==============================
-                    // VOLTAR PARA PASSO 1
-                    // ==============================
-
-                    if(paso1){
-
-                        paso1.style.display =
-                            "block";
-
-                    }
-
-                    if(paso2){
-
-                        paso2.style.display =
-                            "none";
-
-                    }
-
-
-                    // ==============================
-                    // LIMPAR MENSAGEM
-                    // ==============================
-
-                    window.mensagemPedido = null;
-
-                }
-            );
-
-        }
-
-    }
-);
-
-
+cargarCarrito();
 
 </script>
-<!-- ==============================
-     MODAL DO PEDIDO
-============================== -->
 
-<div
-    id="modalPedido"
-    class="modal"
-    style="display: none;">
+<!-- TARJETA DE CONFIRMACIÓN -->
 
-    <div class="modal-contenido">
+<div id="modalSucessoPedido">
 
+    <div class="caixa-sucesso">
 
-        <!-- ==========================
-             PASSO 1
-        =========================== -->
-
-        <div id="paso1">
-
-            <div class="modal-icono">
-                🍕
-            </div>
-
-            <h2>
-                Confirmar pedido
-            </h2>
-
-            <p>
-                Seu pedido será aberto no WhatsApp.
-                <br><br>
-                Deseja continuar?
-            </p>
-
-            <div class="modal-botoes">
-
-                <button
-                    type="button"
-                    id="cancelarModal"
-                    class="btn-cancelar">
-
-                    Cancelar
-
-                </button>
-
-                <button
-                    type="button"
-                    id="abrirWhatsapp"
-                    class="btn-confirmar">
-
-                    📲 Abrir WhatsApp
-
-                </button>
-
-            </div>
-
+        <div class="icone-sucesso">
+            ✓
         </div>
 
+        <h2>PEDIDO ENVIADO COM SUCESSO!</h2>
 
-        <!-- ==========================
-             PASSO 2
-        =========================== -->
+        <p>
+            Seu pedido foi recebido pela
+            <strong>LJ PIZZAS!</strong>
+        </p>
 
-        <div
-            id="paso2"
-            style="display: none;">
+        <p>
+            Nossa equipe já está preparando
+            tudo com muito carinho.
+        </p>
 
-            <div class="modal-icono">
-                ✅
-            </div>
+        <p class="destaque">
+            Agora é só aguardar sua comida! 🍕
+        </p>
 
-            <h2>
-                Pedido enviado com sucesso!
-            </h2>
+        <p>
+            Precisa de ajuda ou tem alguma dúvida?
+            Entre em contato com nossa atendente.
+        </p>
 
-            <p>
-                Seu pedido foi enviado com sucesso pelo WhatsApp.
-                Obrigado pela preferência! ❤️
-            </p>
+        <p>
+            Obrigado por escolher LJ PIZZAS! ❤️
+        </p>
 
-            <div class="modal-botoes">
-
-                <button
-                    type="button"
-                    id="pedidoEnviado"
-                    class="btn-confirmar">
-
-                    OK
-
-                </button>
-
-            </div>
-
-        </div>
-
+        <button
+            class="botao-ok-sucesso"
+            onclick="finalizarPedido()">
+            OK
+        </button>
 
     </div>
 
 </div>
+
 
 </body>
 </html>
